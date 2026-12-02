@@ -3,3 +3,6 @@ My project (1).sln
 Library/
 Logs/
 UserSettings/
+.vs/
+obj/
+Assembly-CSharp.csproj
