@@ -4,14 +4,25 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "QuizData", menuName = "Scriptable Objects/QuizData")]
 public class QuizData : ScriptableObject
 {
-    public Question[] questions;
+    public Quiz[] quizList;
 }
 
 [Serializable]
-public class Question
+public class Quiz
 {
     [Header("Quiz ID")]
     public int quizID;
+
+    [Header("Questions")]
+    public Questions[] questionList;
+}
+
+[Serializable]
+
+public class Questions 
+{
+    [Header("Questions")]
+    public string questionStatement;
 
     [Header("Options")]
     public string correctAnswer;

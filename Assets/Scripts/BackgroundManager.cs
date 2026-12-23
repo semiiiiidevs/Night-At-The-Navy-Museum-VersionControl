@@ -40,7 +40,7 @@ public class BackgroundManager : MonoBehaviour
 
     public void CallBackground()
     {
-        Sprite currentSprite = BGSArray[GameManager.Instance.currentLevel - 1][GameManager.Instance.currentLevelArea - 1];
+        Sprite currentSprite = BGSArray[GameManager.Instance.currentLevel - 1][GameManager.Instance.currentLevelRoom - 1];
 
         sr.sprite = currentSprite;
     }

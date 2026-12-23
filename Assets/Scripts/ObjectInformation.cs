@@ -15,6 +15,7 @@ public class ObjectInformation : MonoBehaviour, IPointerClickHandler
     public UIManager uiManager;
 
     public ObjectType objectType;
+    public bool canBeCollected;
     public int ItemID;
     public string ItemName;
     public string ItemDescription;
@@ -60,16 +61,20 @@ public class ObjectInformation : MonoBehaviour, IPointerClickHandler
             switch (objectType)
             {
                 case ObjectType.Collectable:
-                    CollectObject(ItemID);
-                    uiManager.OpenDialogue(ItemID);
+                    if (canBeCollected)
+                    {
+                        CollectObject(ItemID);
+                        uiManager.OpenDialogueItem(ItemID);
+                    }
+
                     break;
 
                 case ObjectType.Minigame:
-                    uiManager.OpenDialogue(ItemID);
+                    uiManager.OpenDialogueItem(ItemID);
                     break;
 
                 case ObjectType.NPC:
-                    uiManager.OpenDialogue(ItemID);
+                    uiManager.OpenDialogueItem(ItemID);
                     break;
             }
         }

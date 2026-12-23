@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -9,15 +8,29 @@ public class GameManager : MonoBehaviour
     [Header("GameManger Instance")]
     public static GameManager Instance { get; private set; }
 
+    [Header("Data")]
+    public ObjectData objectData;
+    public MinigameData minigameData;
+
     [Header("Static Values")]
+    private int[] levelsAreaCount = { 4, 3, 3 };
     public int[] scoreRewards = { 100, 75, 50, 25 };
 
     [Header("Game Values")]
     public int currentLevel;
-    public int currentLevelArea;
-    public int currentLevelAreaCount;
-    public int score; 
+    public int currentLevelRoom;
+    public int currentRoomCount;
+    public int tutorialArea;
+    public int npcArea;
+    public int minigameArea;
+
+    public bool notebookOpened;
+
+    public int score;
+
+    public List<bool> hasEnteredRoom;
     public bool currentLevelClear;
+    public bool tutorialClear;
     public bool npcClear;
     public bool minigameClear;
 
@@ -35,8 +48,6 @@ public class GameManager : MonoBehaviour
     public static event Action<LevelState> OnLevelStateChanged;
 
     public List<int> collectedObjectIDList = new();
-
-    private int[] levelsAreaCount = new int[] { 4, 3, 3 };
     
     private void Awake()
     {
@@ -53,24 +64,90 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        objectData = Resources.Load<ObjectData>("ObjectData");
+        minigameData = Resources.Load<MinigameData>("MinigameData");
+
+
         currentLevelClear = false;
         npcClear = false;
 
         SetLevelState(LevelState.Playing);
         SetLevel(1);
     }
-
-    // Update is called once per frame
-    void Update()
+    private void OnEnable()
     {
-        
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        Debug.Log("Loaded scene: " + scene.name);
+
+        if (scene.name == "Level 1")
+        {
+            SetLevel(1);
+        }
+        else if (scene.name == "Level 2")
+        {
+            SetLevel(2);
+        }
+        else if (scene.name == "Level 3")
+        {
+            SetLevel(3);
+        }
     }
 
     public void SetLevel(int level)
     {
         currentLevel = level;
-        currentLevelAreaCount = levelsAreaCount[level - 1];
-        currentLevelArea = 1;
+        currentRoomCount = levelsAreaCount[level - 1];
+        currentLevelRoom = 1;
+
+        foreach(ObjectItem item in objectData.objects)
+        {
+            Vector2Int location = item.objectLocation;
+
+            if (location.x != level)
+            {
+                return;
+            }
+            else
+            {
+                if (item.objectDescription == "NPC")
+                {
+                    npcArea = location.y;
+                }
+                else if (item.objectDescription == "Minigame")
+                {
+                    minigameArea = location.y;
+                }
+            }
+        }
+
+        hasEnteredRoom.Clear();
+
+        for (int i = 0; i < currentRoomCount; i++) 
+        {
+            hasEnteredRoom.Add(false);
+        }
+
+        if (level == 1)
+        {
+            notebookOpened = false;
+            tutorialClear = false;
+            tutorialArea = 1;
+        }
+        else
+        {
+            notebookOpened = true;
+            tutorialClear = true;
+            tutorialArea = 0;
+        }
     }
 
     public void Pause()
@@ -90,31 +167,44 @@ public class GameManager : MonoBehaviour
 
     public void MoveLeft()
     {
-        if (currentLevelArea <= 1)
+        if (currentLevelRoom <= 1)
         {
-            currentLevelArea = 1;
+            currentLevelRoom = 1;
         }
         else
         {
-            currentLevelArea--;
+            currentLevelRoom--;
         }
     }
     public void MoveRight()
     {
-        if (currentLevelArea >= currentLevelAreaCount)
+        if (currentLevelRoom >= currentRoomCount)
         {
             if (!npcClear)
             {
-                currentLevelArea = currentLevelAreaCount;
-            }
-            else
-            {
-                EndLevel();
+                currentLevelRoom = currentRoomCount;
             }
         }
         else
         {
-            currentLevelArea++;
+            currentLevelRoom++;
+        }
+    }
+
+    public bool CheckForInteraction(int room)
+    {
+        bool roomCheck = hasEnteredRoom[room - 1];
+
+        if (!roomCheck)
+        {
+            Debug.Log($"Player enters Room {room}");
+            hasEnteredRoom[room - 1] = true;
+
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
 

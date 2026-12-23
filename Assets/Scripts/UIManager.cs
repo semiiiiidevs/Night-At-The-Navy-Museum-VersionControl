@@ -1,6 +1,7 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 public class UIManager : MonoBehaviour
 {
@@ -15,6 +16,9 @@ public class UIManager : MonoBehaviour
     public GameObject itemContainer;
     public Transform notebookContentParent;
 
+    public GameObject notebookTutorial;
+
+    public GameObject scorePanel;
     public GameObject dialoguePanel;
     public GameObject minigamePanel;
     public GameObject levelEndPanel;
@@ -35,16 +39,10 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
-        UpdateArrows();
-
-        //arrowLBtn.onClick.RemoveAllListeners();
-        //arrowRBtn.onClick.RemoveAllListeners();
-
-        //arrowLBtn.onClick.AddListener();
-        //arrowLBtn.onClick.AddListener();
-
         dialogueManager = GetComponent<DialogueManager>();
         minigameManager = GetComponent<MinigameManager>();
+
+        UpdateArrows();
     }
 
     // Update is called once per frame
@@ -74,27 +72,67 @@ public class UIManager : MonoBehaviour
                 break;
         }
     }
+    public void UpdateScore()
+    {
+        Transform scoreValueText = scorePanel.transform.Find("ScoreValue");
+        TMP_Text scoreValue = scoreValueText.gameObject.GetComponent<TMP_Text>();
+
+        scoreValue.text = GameManager.Instance.score.ToString();
+
+    }
 
     public void UpdateArrows()
     {
         arrowLObj.SetActive(true);
         arrowRObj.SetActive(true);
 
-        if (GameManager.Instance.currentLevelArea == 1)
+        int floor = GameManager.Instance.currentLevel;
+        int currentRoom = GameManager.Instance.currentLevelRoom;
+
+        if (currentRoom == 1)
         {
             arrowLObj.SetActive(false);
-        }
 
-        else if (GameManager.Instance.currentLevelArea == GameManager.Instance.currentLevelAreaCount && !GameManager.Instance.currentLevelClear && !GameManager.Instance.npcClear )
+            if (!GameManager.Instance.tutorialClear)
+            {
+                arrowRObj.SetActive(false);
+            }
+        }
+        else if (currentRoom == GameManager.Instance.currentRoomCount)
         {
             arrowRObj.SetActive(false);
         }
+        else if (currentRoom == GameManager.Instance.minigameArea && !GameManager.Instance.minigameClear)
+        {
+            arrowRObj.SetActive(false);
+        }
+
+        bool roomCheck = GameManager.Instance.CheckForInteraction(currentRoom);
+
+        if (roomCheck)
+        {
+            OpenDialogueRoom(new Vector2Int(floor, currentRoom));
+        }
     }
 
-    public void OpenDialogue(int itemID)
+    public void OpenDialogueItem(int itemID)
     {
-        dialoguePanel.SetActive(true);
-        dialogueManager.StartDialogue(itemID);
+        bool dialogueCheck = dialogueManager.StartDialogueItem(itemID);
+
+        if (dialogueCheck)
+        {
+            dialoguePanel.SetActive(true);
+        }
+    }
+
+    public void OpenDialogueRoom(Vector2Int roomID)
+    {
+        bool dialogueCheck = dialogueManager.StartDialogueRoom(roomID);
+
+        if (dialogueCheck)
+        {
+            dialoguePanel.SetActive(true);
+        }
     }
 
     public void OpenMinigame(int minigameID)

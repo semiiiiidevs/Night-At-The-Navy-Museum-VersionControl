@@ -18,12 +18,12 @@ MonoBehaviour:
     - itemPrefab: {fileID: 3579473533603093945, guid: 219cf36ce2f0f0b4eb404d83871d9c3c, type: 3}
       spriteNormal: {fileID: 21300000, guid: 9e8330f78e09319418fd57f21915ba03, type: 3}
       spriteAltered: {fileID: 21300000, guid: 681ff33d8d8bb4d4a819dd50937d833b, type: 3}
-      position: {x: 201, y: 112}
+      position: {x: 145, y: 65}
     - itemPrefab: {fileID: 7737771105141260463, guid: 03e429170d56c8a4db48e8ccf10fecb7, type: 3}
       spriteNormal: {fileID: -4092605422918234231, guid: 8e945cd8df717b2469562d18b904b77f, type: 3}
       spriteAltered: {fileID: -654452075725175841, guid: f835f87a71ae31542bed246c6a42a83e, type: 3}
-      position: {x: -120, y: 215}
+      position: {x: -324, y: 188}
     - itemPrefab: {fileID: 4257433978774497501, guid: d17cf795f4bdec84cb62b890b1418b1a, type: 3}
       spriteNormal: {fileID: 8903379155914956723, guid: 5168f7de5a9082d489346f52363fd7d8, type: 3}
       spriteAltered: {fileID: -2609341815310390507, guid: 1e3378872e854904b8c6e18b8efba1fa, type: 3}
-      position: {x: 387, y: 76}
+      position: {x: 436, y: 5}

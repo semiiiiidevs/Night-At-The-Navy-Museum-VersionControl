@@ -35,6 +35,8 @@ public class ObjectManager : MonoBehaviour
         {
             Debug.LogError("Asset not found at specified path");
         }
+
+        RefreshObjects();
     }
 
     // Update is called once per frame
@@ -59,7 +61,7 @@ public class ObjectManager : MonoBehaviour
     public void RefreshObjects()
     {
         int level = GameManager.Instance.currentLevel;
-        int area = GameManager.Instance.currentLevelArea;
+        int area = GameManager.Instance.currentLevelRoom;
         //List<int> currentObjectsCollected = GameManager.Instance.collectedObjectIDList;
 
         Vector2Int playerPos = new Vector2Int(level, area);
@@ -72,12 +74,30 @@ public class ObjectManager : MonoBehaviour
             {
                 GameObject itemSpawned = Instantiate(item.objectPrefab, item.objectCoordinates, Quaternion.identity);
                 ObjectInformation itemSpawnedInformation = itemSpawned.GetComponent<ObjectInformation>();
+                SpriteRenderer sr = itemSpawned.GetComponent<SpriteRenderer>();
+
+                sr.sortingOrder = -1;
+                sr.sprite = item.overworldSprite;
 
                 spawnedInstances.Add(itemSpawned);
 
                 itemSpawnedInformation.ItemID = item.objectID;
                 itemSpawnedInformation.ItemName = item.objectName;
                 itemSpawnedInformation.ItemDescription = item.objectDescription;
+            }
+        }
+
+        foreach (PlayerPosition target in objectData.playerPos)
+        {
+            if(target.playerLocation == playerPos)
+            {
+                GameObject playerPrefab = Instantiate(objectData.playerPrefab, target.playerCoordinates, Quaternion.identity);
+
+                SpriteRenderer sr = playerPrefab.GetComponent<SpriteRenderer>();
+
+                sr.flipX = target.isFlipped;
+
+                spawnedInstances.Add(playerPrefab);
             }
         }
     }

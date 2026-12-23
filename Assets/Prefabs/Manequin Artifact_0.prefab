@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2186891420488191815}
   - component: {fileID: 8738785902736570445}
   - component: {fileID: 2986082076029887949}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Manequin Artifact_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4524169116143774668, guid: 5bf71609c5f1a954eb5c3d909d4403f1, type: 3}
+  m_Sprite: {fileID: 8903379155914956723, guid: 5168f7de5a9082d489346f52363fd7d8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -106,7 +106,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectInformation
   uiManager: {fileID: 0}
-  collectable: 1
+  objectType: 0
+  canBeCollected: 1
   ItemID: 3
   ItemName: 
   ItemDescription: 

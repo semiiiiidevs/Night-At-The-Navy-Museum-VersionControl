@@ -6,7 +6,16 @@ public enum SpritesUpd
     None,
     Left,
     Right,
+    Center,
     Both
+}
+
+public enum DialogueType
+{
+    Room,
+    Item,
+    Minigame,
+    Quiz,
 }
 
 [CreateAssetMenu(fileName = "DialogueData", menuName = "Scriptable Objects/DialogueData")]
@@ -18,10 +27,15 @@ public class DialogueData : ScriptableObject
 [Serializable]
 public class DialogueItem
 {
-    [Header("Object ID")]
+    [Header("Dialogue Type")]
+    public DialogueType dialogueType;
+
+    //Information
+    public Vector2Int roomID;
     public int objectID;
 
     [Header("Lines")]
+    [TextArea(2, 4)]
     public string[] lines;
 
     [Header("Updates")]
@@ -31,19 +45,20 @@ public class DialogueItem
 [Serializable]
 public class DialogueUpdates
 {
-    [Header("Update Data")]
+    //Updates
     public int lineNumber;
-    public string characterName;
+    public string header;
 
-    [Header("Quiz")]
+    //Quiz
     public bool enterQuiz;
     public bool quizCheckpoint;
     public bool returnToQuiz;
     public bool inQuiz;
     public int quizID;
+    public int nextQuestionLine;
     public int quizCompleteLine;
 
-    [Header("Minigame")]
+    //Minigame
     public bool enterMinigame;
     public bool minigameCheckpoint;
     public bool returnToMinigame;
@@ -51,8 +66,9 @@ public class DialogueUpdates
     public int minigameID;
     public int minigameCompleteLine;
 
-    [Header("Images")]
+    //Sprites
     public SpritesUpd sprites;
     public Sprite spriteL;
     public Sprite spriteR;
+    public Sprite spriteC;
 }

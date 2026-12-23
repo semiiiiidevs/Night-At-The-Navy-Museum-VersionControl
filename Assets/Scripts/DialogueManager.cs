@@ -4,6 +4,7 @@ using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEditor.Progress;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -17,38 +18,52 @@ public class DialogueManager : MonoBehaviour
 
     [Header("UI Objects")]
     public GameObject dialoguePanel;
-    public TMP_Text characterNameText;
-    public TMP_Text dialogueText;
+    public GameObject textContainerCenter;
+    public GameObject textContainerLeft;
+
     public TMP_Text dialogueInstructions;
     public Image imageL;
     public Image imageR;
+    public Image imageC;
     public Button dialogueSkip;
 
     [Header("Quiz Elements")]
     public GameObject quizPanel;
     public GameObject quizButtonPrefab;
-    public Question currentQuestion;
+    public Quiz currentQuiz;
+    public Questions currentQuestion;
+    public Questions[] questionList;
+    public List<bool> questionAnswered;
+    public bool enteringNextQuestion;
+    public int questionNum;
     public TMP_Text scoreText;
 
     public int quizLineNumber;
     public List<int> quizCheckpointLines;
     public bool[] quizOptionsSelected = new bool[4];
 
+    [Header("Minigame Elements")]
     public int minigameLineNumber;
     public List<int> minigameCheckpointLines;
 
     [Header("Values")]
+
     [SerializeField] private DialogueItem currentDialogue;
     [SerializeField] private DialogueUpdates currentUpdate;
     [SerializeField] private string currentLine;
     [SerializeField] private int currentLineNumber;
     [SerializeField] private int totalLineCount;
+
+    [SerializeField] private GameObject currentTextAlignment;
+    [SerializeField] private TMP_Text currentHeader;
+    [SerializeField] private TMP_Text currentText;
+
     [SerializeField] private bool inQuiz;
     [SerializeField] private bool inMinigame;
     [SerializeField] private int quizAttempt;
     [SerializeField] private int minigameAttempt;
 
-    void Start()
+    private void Awake()
     {
         dialogueData = Resources.Load<DialogueData>("DialogueData");
         quizData = Resources.Load<QuizData>("QuizData");
@@ -73,20 +88,51 @@ public class DialogueManager : MonoBehaviour
 
         uiManager = GetComponent<UIManager>();
         minigameManager = GetComponent<MinigameManager>();
+    }
+    void Start()
+    {
 
         dialogueSkip.onClick.AddListener(Continue);
     }
 
-    // Update is called once per frame
-    void Update()
+    public bool StartDialogueRoom(Vector2Int roomID)
     {
-        
+        currentDialogue = null;
+
+        foreach (DialogueItem item in dialogueData.dialogues)
+        {
+            if (item.roomID == roomID)
+            {
+                currentDialogue = item;
+                break;
+            }
+        }
+
+        if (currentDialogue == null)
+        {
+            Debug.LogError("Dialogue not found");
+            return false;
+        }
+
+        currentLineNumber = 1;
+        totalLineCount = currentDialogue.lines.Length;
+
+        if (totalLineCount == 0)
+        {
+            Debug.LogError("Dialogue has no lines");
+            return false;
+        }
+
+        CheckForUpdates();
+
+        return true;
     }
 
-    public void StartDialogue(int itemID)
+    public bool StartDialogueItem(int itemID)
     {
-        SetQuiz(false);
+        //ToggleQuiz(false);
         quizCheckpointLines.Clear();
+        currentDialogue = null;
 
         foreach (DialogueItem item in dialogueData.dialogues) 
         {
@@ -100,37 +146,63 @@ public class DialogueManager : MonoBehaviour
         if(currentDialogue == null)
         {
             Debug.LogError("Dialogue not found");
-            return;
+            return false;
         }
 
         currentLineNumber = 1;
         totalLineCount = currentDialogue.lines.Length;
 
-        foreach (DialogueUpdates line in currentDialogue.updates)
+        if (totalLineCount == 0)
         {
-            if (line == null)
-            {
-                return;
-            }
+            Debug.LogError("Dialogue has no lines");
+            return false;
+        }
+
+        //foreach (DialogueUpdates line in currentDialogue.updates)
+        //{
+        //    if (line.quizCheckpoint)
+        //    {
+        //        quizCheckpointLines.Add(line.lineNumber);
+        //    }
+
+        //    if (line.enterQuiz)
+        //    {
+        //        quizLineNumber = line.lineNumber;
+        //    }
+
+        //    if (line.minigameCheckpoint)
+        //    {
+        //        minigameCheckpointLines.Add(line.lineNumber);
+        //    }
+
+        //    if (line.enterMinigame)
+        //    {
+        //        minigameLineNumber = line.lineNumber;
+        //    }
+        //}
+
+        for (int i = 0; i < currentDialogue.lines.Length; i++)
+        {
+            DialogueUpdates line = currentDialogue.updates[i];
 
             if (line.quizCheckpoint)
             {
-                quizCheckpointLines.Add(line.lineNumber);
+                quizCheckpointLines.Add(i + 1);
             }
 
             if (line.enterQuiz)
             {
-                quizLineNumber = line.lineNumber;
+                quizLineNumber = i + 1;
             }
 
             if (line.minigameCheckpoint)
             {
-                minigameCheckpointLines.Add(line.lineNumber);
+                minigameCheckpointLines.Add(i + 1);
             }
 
             if (line.enterMinigame)
             {
-                minigameLineNumber = line.lineNumber;
+                minigameLineNumber = i + 1;
             }
         }
 
@@ -140,6 +212,8 @@ public class DialogueManager : MonoBehaviour
         */
 
         CheckForUpdates();
+
+        return true;
     }
 
     public void Continue()
@@ -155,25 +229,37 @@ public class DialogueManager : MonoBehaviour
         else
         {
             dialoguePanel.SetActive(false);
+            Vector2Int tutorial = new Vector2Int(1, 1);
+
+            if (currentDialogue.dialogueType == DialogueType.Quiz && GameManager.Instance.npcClear)
+            {
+                GameManager.Instance.EndLevel();
+            }
+            else if (currentDialogue.objectID == 0)
+            {
+                GameManager.Instance.tutorialClear = true;
+                uiManager.scorePanel.SetActive(true);
+                uiManager.UpdateArrows();
+            }
+            else if (currentDialogue.roomID == tutorial)
+            {
+                uiManager.notebookTutorial.SetActive(true);
+            }
         }
     }
 
-    public void AnswerQuiz(int lineNumber, bool isCorrect)
+    public void AnswerQuiz(int lineNumber, bool isCorrect, bool quizComplete)
     {
         currentLineNumber = lineNumber;
 
-        if (!isCorrect)
+        if (isCorrect)
         {
-            quizPanel.SetActive(false);
-
+            GameManager.Instance.score += GameManager.Instance.scoreRewards[quizAttempt];
+            uiManager.UpdateScore();
         }
-        else
+        if (quizComplete)
         {
             GameManager.Instance.npcClear = true;
-            GameManager.Instance.score += GameManager.Instance.scoreRewards[quizAttempt];
-            string updatedScore = GameManager.Instance.score.ToString();
-            scoreText.text = updatedScore;
-
             uiManager.UpdateArrows();
         }
 
@@ -186,11 +272,10 @@ public class DialogueManager : MonoBehaviour
 
         if (isCorrect)
         {
-            GameManager.Instance.npcClear = true;
+            GameManager.Instance.minigameClear = true;
             GameManager.Instance.score += GameManager.Instance.scoreRewards[minigameAttempt];
-            string updatedScore = GameManager.Instance.score.ToString();
-            scoreText.text = updatedScore;
 
+            uiManager.UpdateScore();
             uiManager.UpdateArrows();
 
         }
@@ -218,84 +303,133 @@ public class DialogueManager : MonoBehaviour
     }
     private void UpdateDialogueText()
     {
+        SpritesUpd spriteUpd = currentUpdate.sprites;
 
-        currentLine = currentDialogue.lines[currentLineNumber - 1];
+        if (spriteUpd == SpritesUpd.Center)
+        {
+            currentTextAlignment = textContainerCenter;
+            textContainerLeft.SetActive(false);
+        }
+        else
+        {
+            currentTextAlignment = textContainerLeft;
+            textContainerCenter.SetActive(false);
+        }
 
-        dialogueText.text = currentLine;
+        currentTextAlignment.SetActive(true);
+
+        if (currentLineNumber == quizLineNumber && currentQuestion != null)
+        {
+            currentLine = currentQuestion.questionStatement;
+        }
+        else
+        {
+            currentLine = currentDialogue.lines[currentLineNumber - 1];
+        }
+
+        Transform headerTransform = currentTextAlignment.transform.Find("Header");
+        Transform textTransform = currentTextAlignment.transform.Find("Text");
+
+        currentHeader = headerTransform.GetComponent<TMP_Text>();
+        currentText = textTransform.GetComponent<TMP_Text>();
+
+        currentHeader.text = currentUpdate.header;
+        currentText.text = currentLine;
     }
 
     private void UpdateSprites()
     {
-        characterNameText.text = currentUpdate.characterName;
-
         SpritesUpd spriteUpd = currentUpdate.sprites;
 
         switch (spriteUpd)
         {
             case SpritesUpd.None:
+                currentTextAlignment = textContainerLeft;
+
                 dialoguePanel.SetActive(false);
                 imageL.gameObject.SetActive(false);
                 imageR.gameObject.SetActive(false);
+                imageC.gameObject.SetActive(false);
                 break;
 
             case SpritesUpd.Left:
+                currentTextAlignment = textContainerLeft;
+
                 dialoguePanel.SetActive(true);
                 imageL.gameObject.SetActive(true);
                 imageR.gameObject.SetActive(false);
+                imageC.gameObject.SetActive(false);
 
                 imageL.sprite = currentUpdate.spriteL;
                 break;
 
             case SpritesUpd.Right:
+                currentTextAlignment = textContainerLeft;
+
                 dialoguePanel.SetActive(true);
                 imageL.gameObject.SetActive(false);
                 imageR.gameObject.SetActive(true);
+                imageC.gameObject.SetActive(false);
 
                 imageR.sprite = currentUpdate.spriteR;
                 break;
 
+            case SpritesUpd.Center:
+                currentTextAlignment = textContainerCenter;
+
+                dialoguePanel.SetActive(true);
+                imageL.gameObject.SetActive(false);
+                imageR.gameObject.SetActive(false);
+                imageC.gameObject.SetActive(true);
+
+                imageC.sprite = currentUpdate.spriteC;
+                break;
+
             case SpritesUpd.Both:
+                currentTextAlignment = textContainerLeft;
+
                 dialoguePanel.SetActive(true);
                 imageL.gameObject.SetActive(true);
                 imageR.gameObject.SetActive(true);
+                imageC.gameObject.SetActive(false);
 
                 imageL.sprite = currentUpdate.spriteL;
                 imageR.sprite = currentUpdate.spriteR;
                 break;
         }
+
     }
 
     private void CheckForUpdates()
     {
         currentUpdate = null;
-        UpdateDialogueText();
 
-        if (currentLineNumber == totalLineCount)
-        {
-            //dialogueInstructions.text = "Tap anywhere to exit dialogue!";
-        }
+        //foreach (DialogueUpdates item in currentDialogue.updates)
+        //{
+        //    if (item.lineNumber == currentLineNumber)
+        //    {
+        //        currentUpdate = item;
+        //        break;
+        //    }
+        //}
 
-        foreach (DialogueUpdates item in currentDialogue.updates)
-        {
-            if (item.lineNumber == currentLineNumber)
-            {
-                currentUpdate = item;
-                break;
-            }
-        }
+        DialogueUpdates item = currentDialogue.updates[currentLineNumber - 1];
 
-        if (currentUpdate == null)
+        if (item == null)
         {
+            Debug.Log("Line not found");
             return;
         }
         else
         {
+            currentUpdate = item;
+
             UpdateSprites();
+            UpdateDialogueText();
 
             if (currentUpdate.enterQuiz)
             {
-                SetQuiz(true);
-                //dialogueInstructions.gameObject.SetActive(false);
+                ToggleQuiz(true);
                 return;
             }
             else if (currentUpdate.returnToQuiz)
@@ -310,12 +444,12 @@ public class DialogueManager : MonoBehaviour
             }
             else
             {
-                SetQuiz(false);
+                ToggleQuiz(false);
             }
 
             if (currentUpdate.enterMinigame)
             {
-                SetMinigame(true);
+                ToggleMinigame(true);
             }
             else if (currentUpdate.returnToMinigame)
             {
@@ -329,32 +463,50 @@ public class DialogueManager : MonoBehaviour
             }
             else
             {
-                SetMinigame(false);
+                ToggleMinigame(false);
             }
         }
     }
 
-    private void SetQuiz(bool state)
+    private void ToggleQuiz(bool state)
     {
         quizPanel.SetActive(state);
 
         if (state && !inQuiz)
         {
             quizAttempt = 0;
+            enteringNextQuestion = false;
 
             for (int i = 0; i < 4; i++)
             {
                 quizOptionsSelected[i] = false;
-                Debug.Log(i + 1);
             }
 
-            CreateQuizOptions(currentUpdate.quizID);
+            FetchQuizData(currentUpdate.quizID);
+        }
+        else if (inQuiz && enteringNextQuestion)
+        {
+            quizAttempt = 0;
+            enteringNextQuestion = false;
+
+            for (int i = 0; i < 4; i++)
+            {
+                quizOptionsSelected[i] = false;
+            }
+
+            SelectQuestion(questionList);
+        }
+
+        if (state)
+        {
+            string updatedScore = GameManager.Instance.scoreRewards[quizAttempt].ToString();
+            scoreText.text = updatedScore;
         }
 
         inQuiz = state;
     }
 
-    private void SetMinigame(bool state)
+    private void ToggleMinigame(bool state)
     {
         if (state && !inMinigame)
         {
@@ -366,25 +518,69 @@ public class DialogueManager : MonoBehaviour
         minigameManager.SetMinigamePanel(state);
     }
 
-    private void CreateQuizOptions(int quizID)
+    private void FetchQuizData(int quizID)
     {
-        Debug.Log(quizID);
-
         List<string> options = new List<string>();
 
-        foreach(Question q in quizData.questions)
+        foreach (Quiz q in quizData.quizList)
         {
-            if(q.quizID == quizID)
+            if (q.quizID == quizID)
             {
-                currentQuestion = q;
+                currentQuiz = q;
             }
         }
 
-        if (currentQuestion == null) 
+        if (currentQuiz == null)
         {
+            Debug.LogError("Quiz ID not found");
             return;
         }
+        else
+        {
+            questionList = currentQuiz.questionList;
+            questionAnswered.Clear();
 
+            for(int i = 0; i < questionList.Length; i++)
+            {
+                questionAnswered.Add(false);
+            }
+
+            bool checkQN = CheckQuestionList(questionList);
+
+            if (!checkQN) SelectQuestion(questionList);
+        }
+    }
+
+    private bool CheckQuestionList(Questions[] qns)
+    {
+        bool allQuestionsAnswered = true;
+
+        for (int i = 0; i < qns.Length; i++)
+        {
+            if (!questionAnswered[i])
+            {
+                allQuestionsAnswered = false;
+            }
+        }
+
+        return allQuestionsAnswered;
+    }
+
+    private void SelectQuestion(Questions[] qns)
+    {
+        List<string> options = new List<string>();
+
+        while (true)
+        {
+            int qNum = Random.Range(0, qns.Length);
+
+            if (!questionAnswered[qNum])
+            {
+                currentQuestion = questionList[qNum];
+                questionNum = qNum;
+                break;
+            }
+        }
         options.Add(currentQuestion.correctAnswer);
 
         foreach(string optionW in currentQuestion.wrongAnswer)
@@ -442,23 +638,34 @@ public class DialogueManager : MonoBehaviour
 
             containerRectTransform.anchoredPosition =  quizOptionsCoordinates[i];
         }
+
+        currentText.text = currentQuestion.questionStatement;
     }
 
     private void SelectOptionQuiz(bool isCorrect)
     {
+        quizPanel.SetActive(false);
+
         if (isCorrect)
         {
-            quizPanel.SetActive(false);
+            questionAnswered[questionNum] = true;
 
-            //dialogueInstructions.gameObject.SetActive(true);
-            AnswerQuiz(currentUpdate.quizCompleteLine, true);
+            bool allQuestionsAnswered = CheckQuestionList(questionList);
+            enteringNextQuestion = !allQuestionsAnswered;
+
+            if (allQuestionsAnswered)
+            {
+                AnswerQuiz(currentUpdate.quizCompleteLine, true, true);
+            }
+            else
+            {
+                AnswerQuiz(currentUpdate.nextQuestionLine, true, false);
+            }
         }
         else
         {
             quizAttempt++;
-            AnswerQuiz(quizCheckpointLines[quizAttempt - 1], false);
-
-            Debug.Log("theres a bomb under your bed");
+            AnswerQuiz(quizCheckpointLines[quizAttempt - 1], false, false);
         }
     }
 

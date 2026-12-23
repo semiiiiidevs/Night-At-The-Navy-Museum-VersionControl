@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4804863183056705719}
   - component: {fileID: 3185509248306617973}
   - component: {fileID: 1620132282285967586}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: SpotTheDifference1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

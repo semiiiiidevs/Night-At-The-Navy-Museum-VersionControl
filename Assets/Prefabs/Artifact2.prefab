@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6621197013909207767}
   - component: {fileID: 9028016140832945198}
   - component: {fileID: 4488562473423171349}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Artifact2
   m_TagString: Object
   m_Icon: {fileID: 0}
@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   uiManager: {fileID: 0}
-  collectable: 1
+  objectType: 0
   ItemID: 2
   ItemName: Item 2
   ItemDescription: This is an item description.

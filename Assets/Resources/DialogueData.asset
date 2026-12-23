@@ -13,18 +13,24 @@ MonoBehaviour:
   m_Name: DialogueData
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   dialogues:
-  - objectID: 1
+  - dialogueType: 0
+    roomID: {x: 1, y: 1}
+    objectID: -1
     lines:
-    - This is Item 1.
-    - Insert description for Item 1.
+    - Whew... My first night shift at the Navy Museum, I hope it goes well.
+    - "First, I should probably familiarize myself with the museum layout, it\u2019s
+      my first shift after all. "
+    - "Oh! I also need to check the artifacts and make sure they\u2019re spotless!"
+    - "Ah, I should write these things down so I don\u2019t forget them\u2026"
     updates:
     - lineNumber: 1
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -35,13 +41,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 2
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -52,92 +60,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
-  - objectID: 2
-    lines:
-    - This is Item 2.
-    - Insert description for Item 2.
-    updates:
-    - lineNumber: 1
-      characterName: Player
-      enterQuiz: 0
-      quizCheckpoint: 0
-      returnToQuiz: 0
-      inQuiz: 0
-      quizID: 0
-      quizCompleteLine: 0
-      enterMinigame: 0
-      minigameCheckpoint: 0
-      returnToMinigame: 0
-      inMinigame: 0
-      minigameID: 0
-      minigameCompleteLine: 0
-      sprites: 1
-      spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
-      spriteR: {fileID: 0}
-    - lineNumber: 1
-      characterName: Player
-      enterQuiz: 0
-      quizCheckpoint: 0
-      returnToQuiz: 0
-      inQuiz: 0
-      quizID: 0
-      quizCompleteLine: 0
-      enterMinigame: 0
-      minigameCheckpoint: 0
-      returnToMinigame: 0
-      inMinigame: 0
-      minigameID: 0
-      minigameCompleteLine: 0
-      sprites: 1
-      spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
-      spriteR: {fileID: 0}
-  - objectID: 3
-    lines:
-    - This is Item 3
-    - Insert Item 3 description
-    - Item 3
-    updates:
-    - lineNumber: 1
-      characterName: Player
-      enterQuiz: 0
-      quizCheckpoint: 0
-      returnToQuiz: 0
-      inQuiz: 0
-      quizID: 0
-      quizCompleteLine: 0
-      enterMinigame: 0
-      minigameCheckpoint: 0
-      returnToMinigame: 0
-      inMinigame: 0
-      minigameID: 0
-      minigameCompleteLine: 0
-      sprites: 2
-      spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
-      spriteR: {fileID: 0}
-    - lineNumber: 2
-      characterName: Player
-      enterQuiz: 0
-      quizCheckpoint: 0
-      returnToQuiz: 0
-      inQuiz: 0
-      quizID: 0
-      quizCompleteLine: 0
-      enterMinigame: 0
-      minigameCheckpoint: 0
-      returnToMinigame: 0
-      inMinigame: 0
-      minigameID: 0
-      minigameCompleteLine: 0
-      sprites: 1
-      spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
-      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 3
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -145,21 +76,322 @@ MonoBehaviour:
       inMinigame: 0
       minigameID: 0
       minigameCompleteLine: 0
-      sprites: 2
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+    - lineNumber: 4
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: 2f11b084a0eb92a45976bd1c8b1c5c14, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+  - dialogueType: 0
+    roomID: {x: 1, y: 2}
+    objectID: -1
+    lines:
+    - Its amazing to see all these pieces of history all in one room, and I get to
+      do it up close!
+    - "Let\u2019s handle these carefully\u2026"
+    updates:
+    - lineNumber: 1
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: 7549aa60b7fed8348ab499f880d3dde8, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+    - lineNumber: 2
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+  - dialogueType: 0
+    roomID: {x: 1, y: 3}
+    objectID: -1
+    lines:
+    - "Everything looks good here too\u2026 Wait, what\u2019s that on the floor?"
+    updates:
+    - lineNumber: 1
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: 2f11b084a0eb92a45976bd1c8b1c5c14, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+  - dialogueType: 0
+    roomID: {x: 1, y: 4}
+    objectID: -1
+    lines:
+    - "I wonder where the thief could be\u2026I didn\u2019t see anyone leave the
+      museum, they must still be inside here somewhere\u2026"
+    updates:
+    - lineNumber: 1
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: 2f11b084a0eb92a45976bd1c8b1c5c14, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+  - dialogueType: 1
+    roomID: {x: 0, y: 0}
+    objectID: 0
+    lines:
+    - "Alright, I\u2019ve written that down. Now to explore the museum!"
+    updates:
+    - lineNumber: 1
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
-  - objectID: 4
+      spriteC: {fileID: 0}
+  - dialogueType: 1
+    roomID: {x: 0, y: 0}
+    objectID: 1
+    lines:
+    - RSS Panglima Lantern
+    - Yep, looks good.
+    updates:
+    - lineNumber: 1
+      header: You found an item!
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 3
+      spriteL: {fileID: 0}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 21300000, guid: 2e708f40340d89542bd41f0abf135e57, type: 3}
+    - lineNumber: 2
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+  - dialogueType: 1
+    roomID: {x: 0, y: 0}
+    objectID: 2
+    lines:
+    - RSS Panglima Lifebuoys
+    - "It does look a bit off, but it\u2019s pretty dark in here. Shouldn\u2019t
+      be an issue."
+    - Just a light dusting...
+    updates:
+    - lineNumber: 1
+      header: You found an item!
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 3
+      spriteL: {fileID: 0}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 21300000, guid: 9e8330f78e09319418fd57f21915ba03, type: 3}
+    - lineNumber: 2
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: 2f11b084a0eb92a45976bd1c8b1c5c14, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+    - lineNumber: 3
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: 7c10652430dda0e409bc603a0d8dce49, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+  - dialogueType: 1
+    roomID: {x: 0, y: 0}
+    objectID: 3
+    lines:
+    - "Singapore Naval Volunteer Force Junior Rating\u2019s Rig"
+    - And last one... all done!
+    updates:
+    - lineNumber: 1
+      header: You found an item!
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 3
+      spriteL: {fileID: 0}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 8903379155914956723, guid: 5168f7de5a9082d489346f52363fd7d8, type: 3}
+    - lineNumber: 2
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+  - dialogueType: 1
+    roomID: {x: 0, y: 0}
+    objectID: 4
     lines:
     - This is Item 4
     - Insert Item 4 description
     updates:
     - lineNumber: 1
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -167,16 +399,18 @@ MonoBehaviour:
       inMinigame: 0
       minigameID: 0
       minigameCompleteLine: 0
-      sprites: 2
+      sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 2
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -187,13 +421,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 3
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -201,21 +437,25 @@ MonoBehaviour:
       inMinigame: 0
       minigameID: 0
       minigameCompleteLine: 0
-      sprites: 2
+      sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
-  - objectID: 5
+      spriteC: {fileID: 0}
+  - dialogueType: 1
+    roomID: {x: 0, y: 0}
+    objectID: 5
     lines:
     - This is Item 5
     - Insert Item 5 description
     updates:
     - lineNumber: 1
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -223,16 +463,18 @@ MonoBehaviour:
       inMinigame: 0
       minigameID: 0
       minigameCompleteLine: 0
-      sprites: 2
+      sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 2
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -243,13 +485,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 3
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -257,21 +501,25 @@ MonoBehaviour:
       inMinigame: 0
       minigameID: 0
       minigameCompleteLine: 0
-      sprites: 2
+      sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
-  - objectID: 6
+      spriteC: {fileID: 0}
+  - dialogueType: 1
+    roomID: {x: 0, y: 0}
+    objectID: 6
     lines:
     - This is Item 6
     - Insert Item 6 description
     updates:
     - lineNumber: 1
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -279,16 +527,18 @@ MonoBehaviour:
       inMinigame: 0
       minigameID: 0
       minigameCompleteLine: 0
-      sprites: 2
+      sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 2
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -299,13 +549,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 3
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -313,21 +565,28 @@ MonoBehaviour:
       inMinigame: 0
       minigameID: 0
       minigameCompleteLine: 0
-      sprites: 2
+      sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
-  - objectID: 7
+      spriteC: {fileID: 0}
+  - dialogueType: 1
+    roomID: {x: 0, y: 0}
+    objectID: 8
     lines:
     - This is Item 7
     - Insert Item 7 description
+    - 'Item 7
+
+'
     updates:
     - lineNumber: 1
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -335,16 +594,18 @@ MonoBehaviour:
       inMinigame: 0
       minigameID: 0
       minigameCompleteLine: 0
-      sprites: 2
+      sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 2
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -355,13 +616,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 3
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -369,10 +632,13 @@ MonoBehaviour:
       inMinigame: 0
       minigameID: 0
       minigameCompleteLine: 0
-      sprites: 2
+      sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
-  - objectID: 11
+      spriteC: {fileID: 0}
+  - dialogueType: 3
+    roomID: {x: 0, y: 0}
+    objectID: 11
     lines:
     - "What are you doing making a ruckus? And who are you? You aren\u2019t supposed
       to be here! "
@@ -383,13 +649,14 @@ MonoBehaviour:
     - Wait, I can prove that I actually work here! This is my first shift!
     - "Oh really now? I still don\u2019t believe you! If you really work here, you
       should know this basic information."
-    - Insert Question
+    - Insert question
     - So you are the robber!
     - Wait no- I said that wrong
     - What proof do you have that a robber is here? I'm arresting-
     - "I swear I\u2019m not lying!"
     - "You can\u2019t fool me anymore."
     - "I\u2019m not fooling you! I do work here!"
+    - Alright, I'll give you another question.
     - I answered your questions! Will you listen to me now?
     - I suppose I was wrong. Fine, what is this thief you speak of?
     - Someone swapped out one of the artifacts on this floor. Have you seen anyone?
@@ -402,12 +669,13 @@ MonoBehaviour:
       too!
     updates:
     - lineNumber: 1
-      characterName: Guard
+      header: Guard
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -418,13 +686,15 @@ MonoBehaviour:
       sprites: 2
       spriteL: {fileID: 0}
       spriteR: {fileID: 21300000, guid: c91de9e247c5f974b89d737b9ba0dfe4, type: 3}
+      spriteC: {fileID: 0}
     - lineNumber: 2
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -435,13 +705,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 3
-      characterName: Guard
+      header: Guard
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -452,13 +724,15 @@ MonoBehaviour:
       sprites: 2
       spriteL: {fileID: 0}
       spriteR: {fileID: 21300000, guid: c91de9e247c5f974b89d737b9ba0dfe4, type: 3}
+      spriteC: {fileID: 0}
     - lineNumber: 4
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -469,13 +743,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 5
-      characterName: Guard
+      header: Guard
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -486,14 +762,16 @@ MonoBehaviour:
       sprites: 2
       spriteL: {fileID: 0}
       spriteR: {fileID: 21300000, guid: c91de9e247c5f974b89d737b9ba0dfe4, type: 3}
+      spriteC: {fileID: 0}
     - lineNumber: 6
-      characterName: Guard
+      header: Guard
       enterQuiz: 1
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 1
-      quizCompleteLine: 13
+      nextQuestionLine: 13
+      quizCompleteLine: 14
       enterMinigame: 0
       minigameCheckpoint: 0
       returnToMinigame: 0
@@ -503,13 +781,15 @@ MonoBehaviour:
       sprites: 2
       spriteL: {fileID: 0}
       spriteR: {fileID: 21300000, guid: c91de9e247c5f974b89d737b9ba0dfe4, type: 3}
+      spriteC: {fileID: 0}
     - lineNumber: 7
-      characterName: Guard
+      header: Guard
       enterQuiz: 0
       quizCheckpoint: 1
       returnToQuiz: 0
       inQuiz: 1
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -520,13 +800,15 @@ MonoBehaviour:
       sprites: 2
       spriteL: {fileID: 0}
       spriteR: {fileID: 21300000, guid: c91de9e247c5f974b89d737b9ba0dfe4, type: 3}
+      spriteC: {fileID: 0}
     - lineNumber: 8
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 1
       inQuiz: 1
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -537,13 +819,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 9
-      characterName: Guard
+      header: Guard
       enterQuiz: 0
       quizCheckpoint: 1
       returnToQuiz: 0
       inQuiz: 1
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -554,13 +838,15 @@ MonoBehaviour:
       sprites: 2
       spriteL: {fileID: 0}
       spriteR: {fileID: 21300000, guid: c91de9e247c5f974b89d737b9ba0dfe4, type: 3}
+      spriteC: {fileID: 0}
     - lineNumber: 10
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 1
       inQuiz: 1
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -571,13 +857,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 11
-      characterName: Guard
+      header: Guard
       enterQuiz: 0
       quizCheckpoint: 1
       returnToQuiz: 0
       inQuiz: 1
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -588,13 +876,15 @@ MonoBehaviour:
       sprites: 2
       spriteL: {fileID: 0}
       spriteR: {fileID: 21300000, guid: c91de9e247c5f974b89d737b9ba0dfe4, type: 3}
+      spriteC: {fileID: 0}
     - lineNumber: 12
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 1
       inQuiz: 1
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -605,13 +895,34 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 13
-      characterName: Player
+      header: Guard
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 1
+      inQuiz: 0
+      quizID: 1
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 2
+      spriteL: {fileID: 0}
+      spriteR: {fileID: 21300000, guid: c91de9e247c5f974b89d737b9ba0dfe4, type: 3}
+      spriteC: {fileID: 0}
+    - lineNumber: 14
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -622,13 +933,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
-    - lineNumber: 14
-      characterName: Guard
+      spriteC: {fileID: 0}
+    - lineNumber: 15
+      header: Guard
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -639,13 +952,15 @@ MonoBehaviour:
       sprites: 2
       spriteL: {fileID: 0}
       spriteR: {fileID: 21300000, guid: 913dd92ab783de54cadeebd576c7cf05, type: 3}
-    - lineNumber: 15
-      characterName: NPC
+      spriteC: {fileID: 0}
+    - lineNumber: 16
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -656,13 +971,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
       spriteR: {fileID: 0}
-    - lineNumber: 16
-      characterName: Guard
+      spriteC: {fileID: 0}
+    - lineNumber: 17
+      header: Guard
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -673,13 +990,15 @@ MonoBehaviour:
       sprites: 2
       spriteL: {fileID: 0}
       spriteR: {fileID: 21300000, guid: 93712bc995775e249a150492f594e02b, type: 3}
-    - lineNumber: 17
-      characterName: Player
+      spriteC: {fileID: 0}
+    - lineNumber: 18
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -690,13 +1009,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
       spriteR: {fileID: 0}
-    - lineNumber: 18
-      characterName: Guard
+      spriteC: {fileID: 0}
+    - lineNumber: 19
+      header: Guard
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -707,13 +1028,15 @@ MonoBehaviour:
       sprites: 2
       spriteL: {fileID: 0}
       spriteR: {fileID: 21300000, guid: bba14d88133b091418848a9d6c1f610e, type: 3}
-    - lineNumber: 19
-      characterName: Player
+      spriteC: {fileID: 0}
+    - lineNumber: 20
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -724,13 +1047,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: b00667764b8e76a4fbe78e935322a9a1, type: 3}
       spriteR: {fileID: 0}
-    - lineNumber: 20
-      characterName: Player
+      spriteC: {fileID: 0}
+    - lineNumber: 21
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 1
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -741,24 +1066,30 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
       spriteR: {fileID: 0}
-  - objectID: 31
+      spriteC: {fileID: 0}
+  - dialogueType: 2
+    roomID: {x: 0, y: 0}
+    objectID: 31
     lines:
-    - Hello piece of paper
+    - "What\u2019s this?? Did someone swap the artifacts?"
+    - I need to check the museum artifacts again. Maybe I missed something.
     - Insert minigame
-    - Hmm not this one
-    - lemme try again
-    - Not this one either
+    - "No\u2026 Not this one."
+    - I need to try again.
+    - Not this one either...
     - I should take a closer look
-    - Found you
-    - s
+    - I knew there was something fishy with this one!! Who could have done this??
+    - "I didn\u2019t hear the museum doors open, so they must still be inside..."
+    - I need to find the culprit and catch them immediately!
     updates:
     - lineNumber: 1
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -769,30 +1100,53 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: 7549aa60b7fed8348ab499f880d3dde8, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 2
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: 7c10652430dda0e409bc603a0d8dce49, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+    - lineNumber: 3
+      header: 
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 1
       minigameCheckpoint: 0
       returnToMinigame: 0
       inMinigame: 0
       minigameID: 31
-      minigameCompleteLine: 7
+      minigameCompleteLine: 8
       sprites: 0
       spriteL: {fileID: 0}
       spriteR: {fileID: 0}
-    - lineNumber: 3
-      characterName: Player
+      spriteC: {fileID: 0}
+    - lineNumber: 4
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 1
@@ -803,13 +1157,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
       spriteR: {fileID: 0}
-    - lineNumber: 4
-      characterName: Player
+      spriteC: {fileID: 0}
+    - lineNumber: 5
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -820,13 +1176,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: a138cf2eb9bacf3469028739f054b25d, type: 3}
       spriteR: {fileID: 0}
-    - lineNumber: 5
-      characterName: Player
+      spriteC: {fileID: 0}
+    - lineNumber: 6
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 1
@@ -837,13 +1195,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: 2f11b084a0eb92a45976bd1c8b1c5c14, type: 3}
       spriteR: {fileID: 0}
-    - lineNumber: 6
-      characterName: Player
+      spriteC: {fileID: 0}
+    - lineNumber: 7
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -854,30 +1214,15 @@ MonoBehaviour:
       sprites: 1
       spriteL: {fileID: 21300000, guid: b00667764b8e76a4fbe78e935322a9a1, type: 3}
       spriteR: {fileID: 0}
-    - lineNumber: 7
-      characterName: Player
-      enterQuiz: 0
-      quizCheckpoint: 0
-      returnToQuiz: 0
-      inQuiz: 0
-      quizID: 0
-      quizCompleteLine: 0
-      enterMinigame: 0
-      minigameCheckpoint: 0
-      returnToMinigame: 0
-      inMinigame: 0
-      minigameID: 0
-      minigameCompleteLine: 0
-      sprites: 1
-      spriteL: {fileID: 21300000, guid: cddf333ecfe06cc4ea3d2c265c89f867, type: 3}
-      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
     - lineNumber: 8
-      characterName: Player
+      header: Player
       enterQuiz: 0
       quizCheckpoint: 0
       returnToQuiz: 0
       inQuiz: 0
       quizID: 0
+      nextQuestionLine: 0
       quizCompleteLine: 0
       enterMinigame: 0
       minigameCheckpoint: 0
@@ -886,5 +1231,44 @@ MonoBehaviour:
       minigameID: 0
       minigameCompleteLine: 0
       sprites: 1
-      spriteL: {fileID: 21300000, guid: b2f26b86d404d714d96003c2fe24345e, type: 3}
+      spriteL: {fileID: 21300000, guid: 7549aa60b7fed8348ab499f880d3dde8, type: 3}
       spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+    - lineNumber: 9
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: 7c10652430dda0e409bc603a0d8dce49, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}
+    - lineNumber: 10
+      header: Player
+      enterQuiz: 0
+      quizCheckpoint: 0
+      returnToQuiz: 0
+      inQuiz: 0
+      quizID: 0
+      nextQuestionLine: 0
+      quizCompleteLine: 0
+      enterMinigame: 0
+      minigameCheckpoint: 0
+      returnToMinigame: 0
+      inMinigame: 0
+      minigameID: 0
+      minigameCompleteLine: 0
+      sprites: 1
+      spriteL: {fileID: 21300000, guid: 2f11b084a0eb92a45976bd1c8b1c5c14, type: 3}
+      spriteR: {fileID: 0}
+      spriteC: {fileID: 0}

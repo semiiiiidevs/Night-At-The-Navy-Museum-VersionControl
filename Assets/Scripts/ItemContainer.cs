@@ -8,8 +8,7 @@ public class ItemContainer : MonoBehaviour
     [Header("UI References")]
     public TMP_Text itemHeader;
     public TMP_Text itemDescription;
-    public Image itemImage;
-    public Sprite itemSprite;
+    public Image displayImage;
 
     [Header("Object Information Referece")]
     public ObjectData objectData;
@@ -33,7 +32,7 @@ public class ItemContainer : MonoBehaviour
 
         foreach (ObjectItem i in objectData.objects)
         {
-            if(i.objectID == objectID)
+            if (i.objectID == objectID)
             {
                 objectFound = true;
                 item = i;
@@ -41,11 +40,10 @@ public class ItemContainer : MonoBehaviour
                 itemHeader.text = item.objectName;
                 itemDescription.text = item.objectDescription;
 
-                SpriteRenderer itemsr = item.objectPrefab.GetComponent<SpriteRenderer>();
-                itemSprite = itemsr.sprite;
+                SpriteRenderer sr = item.objectPrefab.GetComponent<SpriteRenderer>();
+                Sprite icon = item.iconSprite;
 
-                itemImage.sprite = itemSprite;
-
+                displayImage.sprite = icon;
                 break;
             }
         }
@@ -54,6 +52,5 @@ public class ItemContainer : MonoBehaviour
         {
             Debug.Log("No objects found!");
         }
-
     }
 }

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8651113913362271042}
   - component: {fileID: 1816847413515149064}
   - component: {fileID: 4205230894238079205}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Panglima Artifact_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectInformation
   uiManager: {fileID: 0}
-  collectable: 1
+  objectType: 0
   ItemID: 4
   ItemName: 
   ItemDescription: 

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3631361110884054613}
   - component: {fileID: 379161668895668291}
   - component: {fileID: 8177342868493621671}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ship Top Artifact_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectInformation
   uiManager: {fileID: 0}
-  collectable: 1
+  objectType: 0
   ItemID: 7
   ItemName: 
   ItemDescription: 

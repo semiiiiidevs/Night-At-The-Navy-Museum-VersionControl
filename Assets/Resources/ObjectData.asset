@@ -13,57 +13,96 @@ MonoBehaviour:
   m_Name: ObjectData
   m_EditorClassIdentifier: Assembly-CSharp::ObjectData
   objects:
-  - objectPrefab: {fileID: 2420059472781600908, guid: f3515bde45c01224f8cabae685a6a5ec, type: 3}
+  - objectType: 0
+    objectPrefab: {fileID: 2420059472781600908, guid: f3515bde45c01224f8cabae685a6a5ec, type: 3}
+    overworldSprite: {fileID: 1888273505994292548, guid: cb87e2bf5570b4140a75baf1f4dc404b, type: 3}
+    iconSprite: {fileID: 21300000, guid: 2e708f40340d89542bd41f0abf135e57, type: 3}
     objectID: 1
-    objectName: Lantern
-    objectDescription: Insert item description here.
+    objectName: 'RSS Panglima Lantern '
+    objectDescription: These lanterns illuminated the RSS Panglima during nighttime
+      patrol shifts, and allowed sailors to move around the ship safely despite the
+      pitch black of the night.
     objectLocation: {x: 1, y: 2}
     objectCoordinates: {x: -1.38, y: 2.27, z: 0}
-  - objectPrefab: {fileID: 6201676643520945582, guid: 764e3989a61778141a774b9bd0c2a8ca, type: 3}
+  - objectType: 0
+    objectPrefab: {fileID: 6201676643520945582, guid: 764e3989a61778141a774b9bd0c2a8ca, type: 3}
+    overworldSprite: {fileID: 7648937115396042522, guid: bd88b9a73e3fbc241a294a0ff3bd40d7, type: 3}
+    iconSprite: {fileID: 21300000, guid: 9e8330f78e09319418fd57f21915ba03, type: 3}
     objectID: 2
-    objectName: Buoy
-    objectDescription: Insert item description here.
+    objectName: 'RSS Panglima Lifebuoys '
+    objectDescription: "Lifebuoys that were on the RSS Panglima to save the crew
+      in danger of \u2018man overboard\u2019 situations. These would have been used
+      during Panglima\u2019s \u2018man overboard\u2019 training simulations."
     objectLocation: {x: 1, y: 2}
     objectCoordinates: {x: 3.26, y: 0.76, z: 0}
-  - objectPrefab: {fileID: 2196255086224181580, guid: 2411a36ed1eaa9b4eb6a440114ceac34, type: 3}
+  - objectType: 0
+    objectPrefab: {fileID: 2196255086224181580, guid: 2411a36ed1eaa9b4eb6a440114ceac34, type: 3}
+    overworldSprite: {fileID: -4524169116143774668, guid: 5bf71609c5f1a954eb5c3d909d4403f1, type: 3}
+    iconSprite: {fileID: 8903379155914956723, guid: 5168f7de5a9082d489346f52363fd7d8, type: 3}
     objectID: 3
-    objectName: Mannequin
-    objectDescription: Insert item description here.
+    objectName: "Singapore Naval Volunteer Force Junior Rating\u2019s Rig "
+    objectDescription: "A recreation of the uniform worn by the Singapore Naval Volunteer
+      Force\u2019s junior rating division when it was formed as the new Singapore
+      navy in 1967, which was used by the colonial naval volunteers that came before
+      them."
     objectLocation: {x: 1, y: 2}
     objectCoordinates: {x: 6.27, y: 0.11, z: 0}
-  - objectPrefab: {fileID: 3933257904587879531, guid: 77d80a10f67d3c14e87063a64515bd37, type: 3}
+  - objectType: 0
+    objectPrefab: {fileID: 8051645749267289092, guid: 624e1fa86519aa64a8ca1057d1402ccf, type: 3}
+    overworldSprite: {fileID: -4050243439894100216, guid: aa7df4f1d54a4314b8d4ae21e5ea0eff, type: 3}
+    iconSprite: {fileID: 0}
     objectID: 4
-    objectName: Panglima
-    objectDescription: Insert item description here.
-    objectLocation: {x: 1, y: 3}
-    objectCoordinates: {x: -8.33, y: 1.09, z: 0}
-  - objectPrefab: {fileID: 8051645749267289092, guid: 624e1fa86519aa64a8ca1057d1402ccf, type: 3}
-    objectID: 5
     objectName: Ship Bottom
     objectDescription: Insert item description here.
     objectLocation: {x: 1, y: 3}
     objectCoordinates: {x: 0.25, y: -1.66, z: 0}
-  - objectPrefab: {fileID: 3948983742592770684, guid: aa2b27887eea16b4c9b791b2b32a24c2, type: 3}
-    objectID: 6
+  - objectType: 0
+    objectPrefab: {fileID: 3948983742592770684, guid: aa2b27887eea16b4c9b791b2b32a24c2, type: 3}
+    overworldSprite: {fileID: 408170649837724333, guid: aa34ea8dae735b149a2d34a549b60a19, type: 3}
+    iconSprite: {fileID: 0}
+    objectID: 5
     objectName: Ship Middle
     objectDescription: Insert item description here.
     objectLocation: {x: 1, y: 3}
     objectCoordinates: {x: 4.26, y: 0.03, z: 0}
-  - objectPrefab: {fileID: 8727515708469260433, guid: a798f271f0af32e43af392ab4055d34e, type: 3}
-    objectID: 7
+  - objectType: 0
+    objectPrefab: {fileID: 8727515708469260433, guid: a798f271f0af32e43af392ab4055d34e, type: 3}
+    overworldSprite: {fileID: -1982393089130589190, guid: 216c897a70b32654ab09e8e92cf897be, type: 3}
+    iconSprite: {fileID: 0}
+    objectID: 6
     objectName: Ship Top
     objectDescription: Insert item description here.
     objectLocation: {x: 1, y: 3}
     objectCoordinates: {x: 2.38, y: 2.49, z: 0}
-  - objectPrefab: {fileID: 7976980412229728062, guid: 0741a6d74c094284a8d4b4f0d0b12dd3, type: 3}
+  - objectType: 0
+    objectPrefab: {fileID: 7976980412229728062, guid: 0741a6d74c094284a8d4b4f0d0b12dd3, type: 3}
+    overworldSprite: {fileID: 3939298989978182770, guid: 731e7dd04285fbd4f9d42803d051a8f5, type: 3}
+    iconSprite: {fileID: 0}
     objectID: 31
-    objectName: SpotTheDifference1
-    objectDescription: NPC
+    objectName: Minigame1
+    objectDescription: Minigame
     objectLocation: {x: 1, y: 3}
     objectCoordinates: {x: 6.35, y: -3.98, z: 0}
-  - objectPrefab: {fileID: 2299176889940497120, guid: 25f914c4570b0ce4fbae0ba6cd4eb206, type: 3}
+  - objectType: 1
+    objectPrefab: {fileID: 2299176889940497120, guid: 25f914c4570b0ce4fbae0ba6cd4eb206, type: 3}
+    overworldSprite: {fileID: -3570403602687983147, guid: e9e86bc52f37b91479f59b8cf76e798b, type: 3}
+    iconSprite: {fileID: 0}
     objectID: 11
     objectName: NPC1
     objectDescription: NPC
     objectLocation: {x: 1, y: 4}
-    objectCoordinates: {x: 4, y: -2, z: 0}
+    objectCoordinates: {x: 3.83, y: -1.96, z: 0}
+  playerPrefab: {fileID: 1380236532646429872, guid: d9f235e0717f15e4184b56240a687e2b, type: 3}
+  playerPos:
+  - isFlipped: 0
+    playerLocation: {x: 1, y: 1}
+    playerCoordinates: {x: -2.97, y: -2.02, z: 0}
+  - isFlipped: 1
+    playerLocation: {x: 1, y: 2}
+    playerCoordinates: {x: 4, y: -2.12, z: 0}
+  - isFlipped: 0
+    playerLocation: {x: 1, y: 3}
+    playerCoordinates: {x: -3.12, y: -2.02, z: 0}
+  - isFlipped: 0
+    playerLocation: {x: 1, y: 4}
+    playerCoordinates: {x: -3.12, y: -2.02, z: 0}
